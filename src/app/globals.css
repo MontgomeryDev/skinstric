@@ -910,3 +910,170 @@ button.diamond-link {
     font-size: 12px;
   }
 }
+
+.camera-page {
+  min-height: calc(100svh - 64px);
+  padding: 24px 32px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-page__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 40px 0;
+}
+
+.camera-page__frame {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 4 / 3;
+  background: #f0f1f2;
+  overflow: hidden;
+}
+
+.camera-page__video,
+.camera-page__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.camera-page__video[hidden] {
+  display: none;
+}
+
+.camera-page__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+}
+
+.camera-page__placeholder svg {
+  font-size: 64px;
+}
+
+.camera-page__placeholder h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.camera-page__placeholder p {
+  font-size: 14px;
+  color: var(--color-secondary);
+}
+
+.camera-page__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: #f0f1f2;
+}
+
+.camera-page__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.camera-page__button {
+  border: 1px solid #1a1b1c;
+  background: #1a1b1c;
+  color: white;
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 300ms ease,
+    color 300ms ease;
+}
+
+.camera-page__button:hover {
+  background: white;
+  color: #1a1b1c;
+}
+
+.camera-page__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.camera-page__capture {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #1a1b1c;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  transition: transform 300ms ease;
+}
+
+.camera-page__capture:hover {
+  transform: scale(1.1);
+}
+
+.camera-page__instructions {
+  text-align: center;
+}
+
+.camera-page__instructions p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.camera-page__tips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .camera-page {
+    padding: 20px 20px 32px;
+  }
+
+  .camera-page__center {
+    padding: 24px 0;
+    gap: 20px;
+  }
+
+  .camera-page__frame {
+    aspect-ratio: 3 / 4;
+    max-width: 420px;
+  }
+
+  .camera-page__placeholder h3 {
+    font-size: 14px;
+  }
+
+  .camera-page__tips {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .camera-page__capture {
+    width: 56px;
+    height: 56px;
+  }
+}

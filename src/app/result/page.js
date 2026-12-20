@@ -149,7 +149,8 @@ export default function ResultPage() {
             <button
               type="button"
               className="image-selection__option"
-              disabled
+              onClick={() => router.push("/camera")}
+              disabled={reading || loading}
             >
               <div className="image-selection__diamond" />
 
@@ -158,8 +159,6 @@ export default function ResultPage() {
               </div>
 
               <span>TAKE A SELFIE</span>
-
-              <small>Available in Phase 3</small>
             </button>
 
             <button
